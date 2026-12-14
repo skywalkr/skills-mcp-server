@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skills-mcp"
+version = "0.1.0"
+description = "Serve a directory of agent skills over MCP"
+requires-python = ">=3.11"
+dependencies = ["fastmcp>=4.2.0,<5"]
+
+[project.scripts]
+skills-mcp = "skills_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
