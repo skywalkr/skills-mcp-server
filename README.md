@@ -5,7 +5,7 @@ Serve a directory of [agent skills](https://agentskills.io/specification) over M
 ```sh
 python -m pip install .
 skills-mcp --directory /path/to/skills
-skills-mcp --directory /path/to/skills --transport http --host 127.0.0.1 --port 8000
+skills-mcp --directory /path/to/skills --transport streamable-http --host 127.0.0.1 --port 8000
 ```
 
 The default transport is stdio. HTTP uses the streamable MCP endpoint at

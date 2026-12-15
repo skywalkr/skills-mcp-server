@@ -45,7 +45,7 @@ def main() -> None:
         help="Skills directory (default: DIR_PATH or /data/skills)",
     )
     parser.add_argument(
-        "--transport", choices=("http", "stdio"),
+        "--transport", choices=("stdio", "streamable-http"),
         default=os.environ.get("SERVER_TRANSPORT", defaults.transport),
         help="MCP transport (default: SERVER_TRANSPORT or stdio)",
     )
@@ -68,8 +68,8 @@ def main() -> None:
         help="Enable debug logging",
     )
     args = parser.parse_args()
-    if args.transport not in ("http", "stdio"):
-        parser.error("transport must be http or stdio")
+    if args.transport not in ("stdio", "streamable-http"):
+        parser.error("transport must be stdio or streamable-http")
     if args.log_level not in ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"):
         parser.error("invalid log level")
     if not 1 <= args.port <= 65535:

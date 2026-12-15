@@ -54,7 +54,7 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         env["DIR_PATH"] = str(self.directory)
         process = subprocess.Popen(
             [
-                sys.executable, "-m", "skills_mcp.server", "--transport", "http",
+                sys.executable, "-m", "skills_mcp.server", "--transport", "streamable-http",
                 "--port", str(port),
             ],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
